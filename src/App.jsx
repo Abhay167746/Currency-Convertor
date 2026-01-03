@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { InputBox } from './components'
 import useCurrencyInfo from './hooks/useCurrencyInfo'
 
+
 function App() {
 
-  const [amount, setAmount] = useState(0)
+  const [amount, setAmount] = useState()
   const [from, setFrom] = useState("usd")
   const [to, setTo] = useState("inr")
-  const [convertedAmount, setConvertedAmount] = useState(0)
+  const [convertedAmount, setConvertedAmount] = useState()
 
   const currencyInfo = useCurrencyInfo(from)
   const options = Object.keys(currencyInfo)
@@ -28,7 +29,7 @@ function App() {
     <div
       className="w-full h-screen flex flex-wrap justify-center items-center bg-cover bg-no-repeat"
       style={{
-        backgroundImage: `url('https://images.pexels.com/photos/5980585/pexels-photo-5980585.jpeg?auto=compress&cs=tinysrgb&w=600')`,
+        backgroundImage: `url(https://imgs.search.brave.com/Yc6pMs9xHYnXtaOIgz-TICG-gmxgBXBnYABJcRIVDqI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/Y3JlYXRlLnZpc3Rh/LmNvbS9hcGkvbWVk/aWEvc21hbGwvNjQ3/NzcyOTY4L3N0b2Nr/LXBob3RvLWluZGlh/bi1tYXAtc3RvY2st/bWFya2V0LWRhdGEt/Z3JhcGgtaWxsdXN0/cmF0aW9uLWJhY2tn/cm91bmQ)`,
       }}
     >
       <div className="w-full">
@@ -53,7 +54,7 @@ function App() {
             <div className="relative w-full h-0.5">
               <button
                 type="button"
-                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-white rounded-md bg-blue-600 text-white px-2 py-0.5"
+                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-white rounded-md bg-blue-600 text-white px-2 py-0.5 cursor-pointer"
                 onClick={swap}
 
               >
@@ -71,7 +72,7 @@ function App() {
 
               />
             </div>
-            <button type="submit" className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg">
+            <button type="submit" className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg cursor-pointer">
               Convert {from.toUpperCase()} to {to.toUpperCase()}
               
             </button>

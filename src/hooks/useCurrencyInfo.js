@@ -7,12 +7,15 @@ function useCurrencyInfo(currency) {
     const fetchData = async () => {
       try {
         const res = await fetch(
-          `https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/${currency}.json`
+          `https://api.exchangerate-api.com/v4/latest/${currency.toUpperCase()}`
         );
+
+        if (!res.ok) throw new Error("API failed");
+
         const json = await res.json();
-        setData(json[currency]);
+        setData(json.rates); // 👈 key difference
       } catch (error) {
-        console.error("Error fetching currency data:", error);
+        console.error("Currency fetch error:", error);
         setData({});
       }
     };

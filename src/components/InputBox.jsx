@@ -1,6 +1,3 @@
-import React from 'react'
-
-
 function InputBox({
     label,
     amount,
@@ -43,7 +40,7 @@ function InputBox({
                     {currencyOptions.map((currency)=>(
                        
                        <option key={currency} value={currency}>
-                       {currency.toUpperCase}
+                       {currency.toUpperCase()}
                    </option>
                 ))}
                 
@@ -54,4 +51,8 @@ function InputBox({
 }
 
 export default InputBox;
+
+
+
+
 
